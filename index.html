@@ -3,47 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git Hub</title>
-    <link rel="stylesheet" href="Github.css".css">
+    <meta name="description" content="CodePulse — Live GitHub user profile search dashboard powered by the GitHub REST API.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ccircle cx='28' cy='28' r='12' fill='none' stroke='%2358a6ff' stroke-width='5'/%3E%3Cpath d='M37 37l12 12' stroke='%2358a6ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <title>CodePulse — GitHub Live Search Dashboard</title>
+    <link rel="stylesheet" href="Github.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 </head>
 <body>
     <header>
-        <div class="profile">
+        <div class="profile" aria-hidden="true">
             <i class="fa-brands fa-github fa-2xl" style="color: #ffffff;"></i>
         </div>
-        <input type="text" placeholder="Ent`er ID.." id="glow">
+        <label class="sr-only" for="glow">GitHub username</label>
+        <input type="text" id="glow" name="username" placeholder="Enter GitHub username (e.g. torvalds)..." autocomplete="off">
         <div class="but">
-            <button id="search">Search</button>
-        </div>
-        <div class="icon"> 
-            <i class="fa-solid fa-circle-user fa-2xl" style="color: #ffffff;"></i>
-        </div>
-        <div class="icon"></div>
-        <div class="icon">
-            <button>Sign In</button>
+            <button type="button" id="search">Search</button>
         </div>
     </header>
-        <main>
-            <div class="sidebar">
-                <div class="box1">
-                <img class="imagine" src="" alt=".">
-                <h1 class="title"></h1>
-                <h4 class="idd"></h4>
-                <a class="git" href=""></a>
-                <button class="follow"></button>
-                </div>
+    <main>
+        <div class="sidebar">
+            <div class="box1">
+                <img class="imagine" alt="GitHub avatar" hidden>
+                <h1 class="title">Search GitHub</h1>
+                <p class="subtitle">Enter a username above to inspect profile metrics.</p>
+                <h2 class="idd" hidden></h2>
+                <a class="git" href="" target="_blank" rel="noopener noreferrer" hidden></a>
             </div>
-           
-            <div class="maincontent">
-                <div class="nav">
-                <span class="span"></span>
-                <span class="sp"></span>
-                <span class="ip"></span>
-                <span class="Repo"></span>
-                </div>
-            
+        </div>
+
+        <div class="maincontent">
+            <div class="nav">
+                <span class="span">Followers: -</span>
+                <span class="sp">Following: -</span>
+                <span class="ip">ID: -</span>
+                <span class="Repo">Repositories: -</span>
             </div>
+            <div class="profile-details">
+                <p id="status-msg" class="status-msg">Ready. Try searching for a GitHub user like <strong>torvalds</strong> or <strong>gaearon</strong>.</p>
+                <p id="profile-bio" class="profile-bio" hidden></p>
+                <p id="profile-meta" class="profile-meta" hidden></p>
+            </div>
+        </div>
     </main>
 
     <script src="Github.js"></script>
